@@ -13,6 +13,7 @@ class Penjualan extends Model
 
     protected $fillable = [
         'user_id',
+	'kasir_nama_snapshot',
         'total_harga',
         'keuntungan_kotor',
         'uang_dibayar',

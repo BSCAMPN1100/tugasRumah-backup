@@ -131,12 +131,12 @@ public function show($id)
     private function createUser($name, $email, $password, $displayName = null)
     {
         $user = User::create([
-            'name' => $name,
-            'display_name' => $displayName ?? $name,
-            'email' => $email,
-            'password' => Hash::make($password),
-            'role' => 'sales',
-        ]);
+    'name' => $name,
+    'display_name' => $displayName ?? $name,
+    'email' => $email,
+    'password' => $password,  // ✅ Cast otomatis handle hash
+    'role' => 'sales',
+]);
 
         return redirect()->route('sales.index')
             ->with('success', "Sales '{$user->display_name}' berhasil ditambahkan!");
@@ -147,7 +147,12 @@ public function show($id)
      */
     public function edit($id)
     {
-        $sales = User::findOrFail($id);
+        // Di dalam method edit($id) dan update(Request $request, $id)
+// GANTI INI:
+// $sales = User::findOrFail($id);
+
+// MENJADI INI (tambahkan withTrashed):
+$sales = User::withTrashed()->findOrFail($id);
         return view('sales.edit', compact('sales'));
     }
 
@@ -156,7 +161,12 @@ public function show($id)
      */
     public function update(Request $request, $id)
     {
-        $sales = User::findOrFail($id);
+        // Di dalam method edit($id) dan update(Request $request, $id)
+// GANTI INI:
+// $sales = User::findOrFail($id);
+
+// MENJADI INI (tambahkan withTrashed):
+$sales = User::withTrashed()->findOrFail($id);
 
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:100',
@@ -181,7 +191,7 @@ public function show($id)
         ];
 
         if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
+    $data['password'] = $request->password;  // ✅ Cast otomatis handle hash
         }
 
         $sales->update($data);
@@ -201,4 +211,51 @@ public function show($id)
         return redirect()->route('sales.index')
             ->with('success', 'Sales berhasil dihapus! (Riwayat tetap tersimpan)');
     }
+  // ============================================================
+// RESET PASSWORD SALES
+// ============================================================
+public function resetPassword($id)
+{
+    $sales = User::withTrashed()->where('role', 'sales')->findOrFail($id);
+
+    // Generate password acak: 10 karakter (huruf besar, kecil, angka)
+    $newPassword = $this->generateRandomPassword(10);
+
+    // Hash & simpan
+    $sales->password = $newPassword;
+    $sales->save();
+
+    // Bawa password baru ke view (sekali saja, via session flash)
+    return redirect()->route('sales.show', $sales->id)
+        ->with('success', 'Password berhasil direset.')
+        ->with('new_password', $newPassword)
+        ->with('new_password_sales', $sales->name);
+}
+
+/**
+ * Generate password acak yang mudah dibaca (hindari karakter ambigu)
+ */
+private function generateRandomPassword($length = 10)
+{
+    // Karakter yang mudah dibaca (tanpa O/0, I/l/1)
+    $uppercase = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+    $lowercase = 'abcdefghjkmnpqrstuvwxyz';
+    $numbers = '23456789';
+
+    $allChars = $uppercase . $lowercase . $numbers;
+    $password = '';
+
+    // Pastikan minimal 1 huruf besar, 1 huruf kecil, 1 angka
+    $password .= $uppercase[random_int(0, strlen($uppercase) - 1)];
+    $password .= $lowercase[random_int(0, strlen($lowercase) - 1)];
+    $password .= $numbers[random_int(0, strlen($numbers) - 1)];
+
+    // Sisa karakter acak
+    for ($i = 3; $i < $length; $i++) {
+        $password .= $allChars[random_int(0, strlen($allChars) - 1)];
+    }
+
+    // Shuffle agar tidak predictable
+    return str_shuffle($password);
+}
 }

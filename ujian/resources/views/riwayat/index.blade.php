@@ -150,16 +150,18 @@
         <!-- Filter Periode -->
         <div class="filter-label">Periode</div>
         <div class="filter-group">
-            <a href="{{ route('riwayat.index', ['periode' => 'hari', 'jenis' => $jenis]) }}"
-               class="btn-filter {{ $periode === 'hari' ? 'active' : '' }}">Hari Ini</a>
-            <a href="{{ route('riwayat.index', ['periode' => '7hari', 'jenis' => $jenis]) }}"
-               class="btn-filter {{ $periode === '7hari' ? 'active' : '' }}">7 Hari</a>
-            <a href="{{ route('riwayat.index', ['periode' => '30hari', 'jenis' => $jenis]) }}"
-               class="btn-filter {{ $periode === '30hari' ? 'active' : '' }}">30 Hari</a>
-            <a href="{{ route('riwayat.index', ['periode' => 'bulan', 'jenis' => $jenis]) }}"
-               class="btn-filter {{ $periode === 'bulan' ? 'active' : '' }}">Bulan Ini</a>
-            <button onclick="toggleCustom()"
-                    class="btn-filter {{ $periode === 'custom' ? 'active' : '' }}">Custom</button>
+    <a href="{{ route('riwayat.index', ['periode' => 'hari', 'jenis' => $jenis]) }}"
+       class="btn-filter {{ $periode === 'hari' ? 'active' : '' }}">Hari Ini</a>
+    <a href="{{ route('riwayat.index', ['periode' => '7hari', 'jenis' => $jenis]) }}"
+       class="btn-filter {{ $periode === '7hari' ? 'active' : '' }}">7 Hari</a>
+    <a href="{{ route('riwayat.index', ['periode' => '30hari', 'jenis' => $jenis]) }}"
+       class="btn-filter {{ $periode === '30hari' ? 'active' : '' }}">30 Hari</a>
+    <a href="{{ route('riwayat.index', ['periode' => 'bulan', 'jenis' => $jenis]) }}"
+       class="btn-filter {{ $periode === 'bulan' ? 'active' : '' }}">Bulan Ini</a>
+    <a href="{{ route('riwayat.index', ['periode' => 'semua', 'jenis' => $jenis]) }}"
+       class="btn-filter {{ $periode === 'semua' ? 'active' : '' }}">Semua</a>
+    <button onclick="toggleCustom()"
+            class="btn-filter {{ $periode === 'custom' ? 'active' : '' }}">Custom</button>
         </div>
 
         <form action="{{ route('riwayat.index') }}" method="GET"
@@ -210,12 +212,15 @@
                         </span>
                     </div>
                     <div class="riwayat-info">
-                        @if($r['jenis'] === 'penjualan')
-                            👤 {{ $r['pihak'] }}
-                        @else
-                            🏭 {{ $r['pihak'] }}
-                        @endif
-                        · 🕐 {{ $r['tanggal']->format('d/m/Y H:i') }}
+    @if($r['jenis'] === 'penjualan')
+        👤 {{ $r['pihak'] }}
+        @if(!empty($r['kasir_nonaktif']))
+            <span style="color:#991b1b; font-weight:600;">(Non-Aktif)</span>
+        @endif
+    @else
+        🏭 {{ $r['pihak'] }}
+    @endif
+    · 🕐 {{ $r['tanggal']->format('d/m/Y H:i') }}
                     </div>
                     <div class="riwayat-detail">
                         @foreach($r['detail'] as $d)

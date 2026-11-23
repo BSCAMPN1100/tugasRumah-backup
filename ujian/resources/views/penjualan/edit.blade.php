@@ -72,7 +72,7 @@
 
             <div class="flex justify-between items-center mb-4">
                 <div>
-                    <a href="{{ route('penjualan.index') }}" class="text-sm text-[#0b3b2c] font-semibold">⬅️ Kembali</a>
+                    <a href="{{ route('penjualan.index') }}" class="text-sm text-[#0b3b2c] font-semibold">⬅️ Kembali Ke Penjualan</a>
                     <h1 class="text-2xl font-bold text-[#0b3b2c] mt-1">✏️ Edit Penjualan #{{ $penjualan->id }}</h1>
                 </div>
                 <div class="text-xs text-gray-400 text-right">
@@ -140,7 +140,7 @@
 
         <div class="mb-4">
             <label class="block text-sm font-semibold text-gray-700 mb-1">Pilih Barang</label>
-            <select id="barang-select" class="w-full border border-gray-300 rounded-2xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#0b3b2c]">
+            <select id="barang-select" class="searchable-select w-full border border-gray-300 rounded-2xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#0b3b2c]">
                 <option value="">-- Pilih Barang --</option>
                 @foreach($barang as $b)
                     <option value="{{ $b->id }}" data-satuan="{{ $b->satuan }}" data-harga="{{ $b->harga_jual }}" data-stok="{{ $b->stok }}">
@@ -190,7 +190,7 @@
         const modal = document.getElementById('modalBarang');
         modal.classList.toggle('active');
         if (!modal.classList.contains('active')) {
-            document.getElementById('barang-select').value = '';
+            resetSearchableSelect('barang-select');
             document.getElementById('jumlah-barang').value = 1;
             document.getElementById('info-barang').classList.add('hidden');
         }

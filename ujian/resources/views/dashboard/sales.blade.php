@@ -85,16 +85,16 @@
     }
 
     .menu-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
     }
     .menu-item {
         background: #f8fafc;
         border: 1px solid #eef2f6;
-        border-radius: 24px;
-        padding: 32px 20px;
+        border-radius: 20px;
+        padding: 20px 12px;
         text-align: center;
         transition: background 0.15s, transform 0.1s;
         cursor: pointer;
@@ -108,18 +108,18 @@
     }
     .menu-item:active { transform: scale(0.96); }
     .menu-item .icon {
-        font-size: 42px;
+        font-size: 32px;
         display: block;
-        margin-bottom: 12px;
+        margin-bottom: 8px;
     }
     .menu-item .label {
-        font-size: 18px;
+        font-size: 14px;
         font-weight: 600;
         color: #1e293b;
         letter-spacing: -0.2px;
     }
     .menu-item .sub-label {
-        font-size: 13px;
+        font-size: 11px;
         color: #94a3b8;
         margin-top: 4px;
         font-weight: 400;
@@ -189,17 +189,35 @@
 
         <!-- Menu utama -->
         <div class="menu-grid">
-            <a href="{{ route('penjualan.create') }}" class="menu-item">
-                <span class="icon">🛒</span>
-                <div class="label">Catat Penjualan</div>
-                <div class="sub-label">Tambah transaksi baru</div>
-            </a>
 
-            <a href="{{ route('penjualan.index') }}" class="menu-item">
-                <span class="icon">📋</span>
-                <div class="label">Riwayat Penjualan Saya</div>
-                <div class="sub-label">Lihat transaksi yang sudah dicatat</div>
-            </a>
+    <!-- CARD 1: Catat Penjualan -->
+    <a href="{{ route('penjualan.create') }}" class="menu-item">
+        <span class="icon">🛒</span>
+        <div class="label">Catat Penjualan</div>
+        <div class="sub-label">Tambah transaksi baru</div>
+    </a>
+
+    <!-- CARD 2: Penjualan Saya -->
+    <a href="{{ route('penjualan.index') }}" class="menu-item">
+        <span class="icon">📋</span>
+        <div class="label">Penjualan Saya</div>
+        <div class="sub-label">Lihat transaksi yang sudah dicatat</div>
+    </a>
+
+    <!-- CARD 3: Ajukan Pembelian (BARU) -->
+    <a href="{{ route('pembelian.create') }}" class="menu-item">
+        <span class="icon">📤</span>
+        <div class="label">Ajukan Pembelian</div>
+        <div class="sub-label">Pengajuan restock ke admin</div>
+    </a>
+
+    <!-- CARD 4: Pembelian Saya (BARU) -->
+    <a href="{{ route('pembelian.index') }}" class="menu-item">
+        <span class="icon">🛍️</span>
+        <div class="label">Pembelian Saya</div>
+        <div class="sub-label">Status pengajuan pembelian</div>
+    </a>
+
         </div>
 
         <!-- Footer -->

@@ -147,7 +147,7 @@
           
 <div class="form-group">
     <label for="harga_modal">Harga Modal (Rp)</label>
-    <input type="text" id="harga_modal" name="harga_modal" value="{{ old('harga_modal', 0) }}" 
+    <input type="text" id="harga_modal" name="harga_modal" value="{{ old('harga_modal') !== null ? (int) old('harga_modal') : 0 }}"
            data-formatted inputmode="numeric" autocomplete="off"
            data-validate="min_value:0" 
            data-validate-label="Harga Modal">
@@ -156,7 +156,7 @@
 
 <div class="form-group">
     <label for="harga_jual">Harga Jual (Rp) <span style="color:#991b1b;">*</span></label>
-    <input type="text" id="harga_jual" name="harga_jual" value="{{ old('harga_jual') }}" 
+    <input type="text" id="harga_jual" name="harga_jual" value="{{ old('harga_jual') !== null ? (int) old('harga_jual') : '' }}"
            data-formatted inputmode="numeric" autocomplete="off" 
            data-validate="required|min_value:0" 
            data-validate-label="Harga Jual"

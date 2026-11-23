@@ -12,4 +12,9 @@ class Barang extends Model
     protected $table = 'barang';
 
     protected $fillable = ['nama', 'satuan', 'stok', 'harga_modal', 'harga_jual'];
+
+    public function stockAdjustments()
+    {
+        return $this->hasMany(StockAdjustment::class)->orderBy('created_at', 'desc');
+    }
 }

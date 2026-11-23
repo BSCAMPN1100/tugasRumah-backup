@@ -76,7 +76,7 @@
             <div class="flex justify-between items-center mb-4">
                 <div>
                     <a href="{{ route('pembelian.index') }}" class="text-sm text-[#0b3b2c] font-semibold flex items-center gap-1">
-                        ⬅️ Kembali ke Riwayat
+                        ⬅️ Kembali Ke Kelola Pembelian
                     </a>
                     <h1 class="text-2xl font-bold text-[#0b3b2c] mt-1">✏️ Edit Pembelian #{{ $pembelian->id }}</h1>
                 </div>
@@ -89,7 +89,7 @@
             <div class="mb-5">
                 <label for="supplier_id" class="block text-sm font-semibold text-gray-700 mb-1">Supplier</label>
                 <div class="flex gap-2">
-                    <select id="supplier_id" class="flex-1 border border-gray-300 rounded-2xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#0b3b2c] focus:border-transparent bg-white">
+                    <select id="supplier_id" class="searchable-select flex-1 border border-gray-300 rounded-2xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#0b3b2c] focus:border-transparent bg-white">
                         <option value="">-- Pilih Supplier --</option>
                         @foreach($supplier as $s)
                             <option value="{{ $s->id }}" {{ $pembelian->supplier_id == $s->id ? 'selected' : '' }}>
@@ -145,7 +145,7 @@
 
         <div class="mb-4">
             <label class="block text-sm font-semibold text-gray-700 mb-1">Pilih Barang</label>
-            <select id="barang-select" class="w-full border border-gray-300 rounded-2xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#0b3b2c]">
+            <select id="barang-select" class="searchable-select w-full border border-gray-300 rounded-2xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#0b3b2c]">
                 <option value="">-- Pilih Barang --</option>
                 @foreach($barang as $b)
                     <option value="{{ $b->id }}" data-satuan="{{ $b->satuan }}" data-harga="{{ $b->harga_modal }}">
@@ -208,9 +208,10 @@
             barang_id: {{ $detail->barang_id }},
             nama: "{{ $detail->barang->nama }}",
             satuan: "{{ $detail->barang->satuan }}",
-            harga_modal: {{ $detail->harga_modal_saat_beli }},
+            harga_modal: {{ (int) $detail->harga_modal_saat_beli }},
             jumlah: {{ $detail->jumlah }},
-            subtotal: {{ $detail->subtotal }}
+            subtotal: {{ (int) $detail->subtotal }}
+            
         });
     @endforeach
 
@@ -218,7 +219,7 @@
         const modal = document.getElementById('modalBarang');
         modal.classList.toggle('active');
         if (!modal.classList.contains('active')) {
-            document.getElementById('barang-select').value = '';
+            resetSearchableSelect('barang-select');
             document.getElementById('jumlah-barang').value = 1;
             document.getElementById('info-barang').classList.add('hidden');
         }

@@ -67,7 +67,7 @@ public function update(Request $request, $id)
     $barang = Barang::findOrFail($id);
     $barang->nama = $request->nama;
     $barang->satuan = $request->satuan;
-    $barang->stok = $request->stok ?? $barang->stok; // jika tidak diisi, tetap pakai yang lama
+    // STOK TIDAK DIUPDATE DI SINI — gunakan Stock Adjustment
     $barang->harga_modal = $request->harga_modal ?? $barang->harga_modal;
     $barang->harga_jual = $request->harga_jual;
     $barang->save();

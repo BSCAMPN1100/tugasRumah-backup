@@ -13,6 +13,9 @@
 
     {{-- Tailwind CSS --}}
     <script src="https://cdn.tailwindcss.com"></script>
+    {{-- Choices.js untuk searchable dropdown --}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js@11.0.3/public/assets/styles/choices.min.css">
+<script src="https://cdn.jsdelivr.net/npm/choices.js@11.0.3/public/assets/scripts/choices.min.js"></script>
 
     <style>
         /* ============================================================
@@ -528,6 +531,108 @@ textarea.input-checking {
     font-size: 12px;
     margin-bottom: 0;
   }
+/* ============================================================
+   CHOICES.JS — CUSTOM STYLE (MATCH GREEN THEME)
+============================================================ */
+.choices {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.choices__inner {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 14px;
+    min-height: auto;
+    font-size: 14px;
+    color: #0f172a;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.choices.is-focused .choices__inner {
+    border-color: #0b3b2c;
+    box-shadow: 0 0 0 3px rgba(11, 59, 44, 0.10);
+    background: #ffffff;
+}
+
+.choices__input {
+    background: transparent;
+    margin-bottom: 0;
+    padding: 0;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.choices__input--cloned {
+    background: transparent;
+}
+
+.choices__list--single {
+    padding: 0;
+    font-size: 14px;
+}
+
+.choices__list--single .choices__item {
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.choices__placeholder {
+    color: #94a3b8;
+    opacity: 1;
+    font-weight: 400;
+}
+
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    margin-top: 4px;
+    z-index: 100;
+}
+
+.choices__list--dropdown .choices__item--selectable.is-highlighted,
+.choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
+    background: #e6f0ec;
+    color: #0b3b2c;
+}
+
+.choices__list--dropdown .choices__item,
+.choices__list[aria-expanded] .choices__item {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.choices__list--dropdown .choices__input,
+.choices__list[aria-expanded] .choices__input {
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+.choices__list--dropdown .choices__item--choice {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.choices__list--dropdown .choices__item--choice:last-child {
+    border-bottom: none;
+}
+
+.choices__list--dropdown .choices__item--disabled,
+.choices__list[aria-expanded] .choices__item--disabled {
+    color: #cbd5e1;
+}
+
+/* Dropdown di dalam modal — supaya tidak terpotong */
+.modal-content .choices__list--dropdown,
+.modal-content .choices__list[aria-expanded] {
+    z-index: 200;
+  }
         /* ============================================================
            MOBILE
         ============================================================ */
@@ -591,12 +696,14 @@ textarea.input-checking {
                     <a href="{{ route('penjualan.index') }}" class="nav-link {{ request()->routeIs('penjualan.*') ? 'active' : '' }}">Penjualan</a>
                     <a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.*') ? 'active' : '' }}">Sales</a>
                     <a href="{{ route('laporan.index') }}" class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">Laporan</a>
-                    <a href="{{ route('riwayat.index') }}" class="nav-link {{ request()->routeIs('riwayat.*') ? 'active' : '' }}">Riwayat</a>
+                    <a href="{{ route('riwayat.index') }}" class="nav-link {{ request()->routeIs('riwayat.*') ? 'active' : '' }}">Penjualan</a>
                 @elseif(auth()->user()->role === 'sales')
-                    <a href="{{ route('dashboard.sales') }}" class="nav-link {{ request()->routeIs('dashboard.sales') ? 'active' : '' }}">Dashboard</a>
-                    <a href="{{ route('penjualan.create') }}" class="nav-link {{ request()->routeIs('penjualan.create') ? 'active' : '' }}">Catat Penjualan</a>
-                    <a href="{{ route('penjualan.index') }}" class="nav-link {{ request()->routeIs('penjualan.index') ? 'active' : '' }}">Riwayat</a>
-                @endif
+    <a href="{{ route('dashboard.sales') }}" class="nav-link {{ request()->routeIs('dashboard.sales') ? 'active' : '' }}">Dashboard</a>
+    <a href="{{ route('penjualan.create') }}" class="nav-link {{ request()->routeIs('penjualan.create') ? 'active' : '' }}">Catat Penjualan</a>
+    <a href="{{ route('penjualan.index') }}" class="nav-link {{ request()->routeIs('penjualan.*') && !request()->routeIs('penjualan.create') ? 'active' : '' }}">Penjualan</a>
+    <a href="{{ route('pembelian.create') }}" class="nav-link {{ request()->routeIs('pembelian.create') ? 'active' : '' }}">Ajukan Pembelian</a>
+    <a href="{{ route('pembelian.index') }}" class="nav-link {{ request()->routeIs('pembelian.*') && !request()->routeIs('pembelian.create') ? 'active' : '' }}">Pembelian</a>
+@endif
             </div>
 
             {{-- RIGHT: User Info + Logout --}}
@@ -754,10 +861,10 @@ function submitWithLoading(form, button = null, loadingText = 'Menyimpan...') {
     if (button) setLoading(button, loadingText);
     form.submit();
       }
-// ---------- FORMAT ANGKA RIBUAN ----------
-/**
- * Format angka menjadi format ribuan dengan titik.
- * Contoh: 50000 → "50.000"
+// ---------- FORMAT ANGKA RIBUAN ----------//
+
+ /*Format angka menjadi format ribuan dengan titik.
+ Contoh: 50000 → "50.000"
  */
 function formatRibuan(value) {
     if (value === null || value === undefined || value === '') return '';
@@ -793,23 +900,25 @@ function attachAutoFormat(input) {
 
         this.value = formatRibuan(this.value);
 
-        // Set posisi cursor
+        // Fix: kalau digitsBeforeCursor 0 → cursor di awal
         if (digitsBeforeCursor === 0) {
             this.setSelectionRange(0, 0);
-        } else {
-            let newPos = 0;
-            let digitCount = 0;
-            for (let i = 0; i < this.value.length; i++) {
-                if (/\d/.test(this.value[i])) {
-                    digitCount++;
-                    if (digitCount === digitsBeforeCursor) {
-                        newPos = i + 1;
-                        break;
-                    }
+            return;
+        }
+
+        // Cari posisi cursor baru
+        let newPos = this.value.length; // default: akhir (FIX!)
+        let digitCount = 0;
+        for (let i = 0; i < this.value.length; i++) {
+            if (/\d/.test(this.value[i])) {
+                digitCount++;
+                if (digitCount === digitsBeforeCursor) {
+                    newPos = i + 1;
+                    break;
                 }
             }
-            this.setSelectionRange(newPos, newPos);
         }
+        this.setSelectionRange(newPos, newPos);
     });
 
     input.addEventListener('blur', function() {
@@ -817,7 +926,7 @@ function attachAutoFormat(input) {
             this.value = formatRibuan(this.value);
         }
     });
-}
+          }
 
 /**
  * Strip format ribuan dari semua input [data-formatted] sebelum submit.
@@ -1175,7 +1284,53 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+// ============================================================
+// CHOICES.JS — INIT & RESET HELPER
+// ============================================================
+document.addEventListener('DOMContentLoaded', function () {
+    // Auto-init semua select dengan class .searchable-select
+    document.querySelectorAll('.searchable-select').forEach(function (select) {
+        try {
+            select._choicesInstance = new Choices(select, {
+                searchEnabled: true,
+                searchPlaceholderValue: 'Cari...',
+                itemSelectText: 'Klik untuk pilih',
+                noResultsText: 'Tidak ditemukan',
+                noChoicesText: 'Tidak ada pilihan',
+                shouldSort: false,
+                placeholder: true,
+                placeholderValue: select.getAttribute('data-placeholder') || 'Pilih...',
+                searchResultLimit: 100,
+                renderChoiceLimit: 100,
+            });
+        } catch (e) {
+            console.warn('Choices.js init failed for', select, e);
+        }
+    });
+});
 
+/**
+ * Reset searchable select — berguna setelah modal close atau setelah tambah item.
+ */
+function resetSearchableSelect(selectId) {
+    const el = document.getElementById(selectId);
+    if (!el) return;
+
+    // Reset native value
+    el.value = '';
+
+    // Reset Choices UI (jika terpasang)
+    if (el._choicesInstance) {
+        try {
+            el._choicesInstance.setChoiceByValue('');
+        } catch (e) {
+            // ignore
+        }
+    }
+
+    // Trigger change supaya listener lain (markPageDirty, dll) jalan
+    el.dispatchEvent(new Event('change'));
+  }
 </script>
     @stack('scripts')
 </body>

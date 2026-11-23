@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Penjualan · CatatRezekimu')
+@section('title', 'Kelola Penjualan · CatatRezekimu')
 
 @push('styles')
 <style>
@@ -43,9 +43,9 @@
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-[#0b3b2c]">
             @if($role === 'admin')
-                📋 Riwayat Penjualan
+                📋 Kelola Penjualan
             @else
-                📋 Riwayat Penjualan Saya
+                📋 Kelola Penjualan Saya
             @endif
         </h1>
         <a href="{{ route('penjualan.create') }}" class="btn-primary-page">➕ Catat Penjualan</a>
@@ -75,7 +75,12 @@
                         @foreach($penjualan as $p)
                             <tr>
                                 <td>#{{ $p->id }}</td>
-                                <td>{{ $p->user->display_name ?? $p->user->name ?? '-' }}</td>
+                                <td>
+    {{ $p->kasir_nama_snapshot ?? $p->user->display_name ?? $p->user->name ?? '-' }}
+    @if($p->user && $p->user->trashed())
+        <br><span style="color:#991b1b; font-size:11px; font-weight:600;">(Non-Aktif)</span>
+    @endif
+                                </td>
                                 <td class="font-semibold">Rp {{ number_format($p->total_harga, 0, ',', '.') }}</td>
                                 <td>Rp {{ number_format($p->uang_dibayar, 0, ',', '.') }}</td>
                                 <td class="font-semibold text-[#166534]">Rp {{ number_format($p->kembalian, 0, ',', '.') }}</td>

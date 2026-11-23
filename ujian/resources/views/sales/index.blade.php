@@ -80,6 +80,13 @@
         border-bottom: 2px solid #eef2f6;
     }
     td { padding: 10px 12px; border-bottom: 1px solid #eef2f6; }
+
+/* Kolom status: badge tidak boleh turun baris */
+.badge-active,
+.badge-inactive {
+    white-space: nowrap;
+    display: inline-block;
+}
     .table-container { overflow-x: auto; }
 </style>
 @endpush

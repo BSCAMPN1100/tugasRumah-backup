@@ -106,6 +106,7 @@
         text-decoration: none;
         color: inherit;
         display: block;
+        position: relative;
     }
     .menu-item:hover {
         background: #f1f5f9;
@@ -200,9 +201,24 @@
                 <span class="icon">📦</span>
                 <span class="label">Data Barang</span>
             </a>
-            <a href="{{ route('pembelian.index') }}" class="menu-item">
-                <span class="icon">🛒</span>
-                <span class="label">Pembelian</span>
+            <a href="{{ route('pembelian.index') }}" class="menu-item" style="position: relative;">
+    <span class="icon">🛒</span>
+    <span class="label">Pembelian</span>
+    @if(($pendingPembelian ?? 0) > 0)
+        <span style="
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: #dc2626;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            min-width: 18px;
+            text-align: center;
+        ">{{ $pendingPembelian }}</span>
+    @endif
             </a>
             <a href="{{ route('penjualan.index') }}" class="menu-item">
                 <span class="icon">💰</span>

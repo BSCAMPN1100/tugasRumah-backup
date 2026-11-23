@@ -10,3 +10,8 @@ storage/*.log
 *.tmp
 .DS_Store
 Thumbs.db
+# Ignore manual backup files
+*.backup
+*.backup-*
+*.broken
+database_backup*.sql

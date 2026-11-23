@@ -206,10 +206,14 @@
                         <span class="field"><span class="label">Stok</span><span class="value stok">{{ $item->stok }}</span></span>
                     </div>
                     @if($role === 'admin')
-                        <div class="aksi-admin">
-                            <a href="{{ route('barang.edit', $item->id) }}" class="btn-edit">✏️ Edit</a>
-                        </div>
-                    @endif
+    <div class="aksi-admin">
+        <a href="{{ route('stock-adjustment.create', $item->id) }}" class="btn-edit" 
+           style="background: #fef3c7; color: #92400e;" title="Sesuaikan Stok">
+            📦 Stok
+        </a>
+        <a href="{{ route('barang.edit', $item->id) }}" class="btn-edit">✏️ Edit</a>
+    </div>
+@endif
                 </div>
           @empty
            @include('partials.empty-state', [

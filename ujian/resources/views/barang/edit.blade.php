@@ -149,7 +149,7 @@
 
 <div class="form-group">
     <label for="harga_modal">Harga Modal (Rp)</label>
-    <input type="text" id="harga_modal" name="harga_modal" value="{{ old('harga_modal', $barang->harga_modal) }}" 
+    <input type="text" id="harga_modal" name="harga_modal" value="{{ old('harga_modal', (int) $barang->harga_modal) }}"
            data-formatted inputmode="numeric" autocomplete="off"
            data-validate="min_value:0" 
            data-validate-label="Harga Modal">
@@ -158,7 +158,7 @@
 
 <div class="form-group">
     <label for="harga_jual">Harga Jual (Rp) <span style="color:#991b1b;">*</span></label>
-    <input type="text" id="harga_jual" name="harga_jual" value="{{ old('harga_jual', $barang->harga_jual) }}" 
+    <input type="text" id="harga_jual" name="harga_jual" value="{{ old('harga_jual', (int) $barang->harga_jual) }}"
            data-formatted inputmode="numeric" autocomplete="off" 
            data-validate="required|min_value:0" 
            data-validate-label="Harga Jual"
@@ -166,18 +166,29 @@
     @error('harga_jual') <div class="error">{{ $message }}</div> @enderror
 </div>
           <div class="form-group">
-    <label for="stok">Stok</label>
-    <input type="number" id="stok" name="stok" value="{{ old('stok', $barang->stok) }}" min="0"
-           data-validate="min_value:0" 
-           data-validate-label="Stok">
-    @error('stok') <div class="error">{{ $message }}</div> @enderror
+    <label>Stok</label>
+    <div style="background: #f1f5f9; padding: 12px 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div>
+                <div style="font-size: 12px; color: #64748b;">Stok saat ini</div>
+                <div style="font-size: 24px; font-weight: 700; color: #0b3b2c;">{{ $barang->stok }} {{ $barang->satuan }}</div>
+            </div>
+            <a href="{{ route('stock-adjustment.create', $barang->id) }}" 
+               style="background: #0b3b2c; color: white; padding: 8px 16px; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                📦 Sesuaikan Stok
+            </a>
+        </div>
+        <p style="font-size: 11px; color: #64748b; margin-top: 8px; line-height: 1.5;">
+            * Stok tidak dapat diubah langsung di sini. Gunakan tombol <strong>"Sesuaikan Stok"</strong> untuk koreksi stok dengan alasan & bukti.
+        </p>
+    </div>
           </div>
 
             <div class="btn-group">
                 <button type="submit" class="btn-submit" data-loading-text="Menyimpan...">Update</button>
                 <a href="{{ route('barang.index') }}" class="btn-cancel">Batal</a>
             </div>
-        </>
+        </form>
     </div>
 </div>
 @endsection
