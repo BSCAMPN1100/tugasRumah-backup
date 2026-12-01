@@ -18,3 +18,27 @@ ToDoListKejuruan
 /plan/
 PromptPenyelesaian
 ToDoListKejuruan
+
+# ===== V1 Finalization - Cleanup (2026-12-01) =====
+# File zip (backup manual, jangan masuk repo)
+*.zip
+
+# Folder backup lama (8.930 file, data pribadi)
+ujian (2)/
+
+# Catatan pribadi
+Dialog ppt.txt
+
+# Script kerja AI (internal)
+check_forensic.sh
+
+# AI Workspace folder (sudah ada di ujian/.gitignore, ini guard tambahan)
+ujian/AI_Content/
+
+# Catatan pribadi (jangan masuk repo)
+*.docx
+DeskripsiAplikasiCatatan.docx
+
+# File backup .gitignore
+.gitignore.backup
+*.backup

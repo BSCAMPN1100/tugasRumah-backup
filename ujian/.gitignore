@@ -15,3 +15,9 @@ Thumbs.db
 *.backup-*
 *.broken
 database_backup*.sql
+
+# AI Workspace (internal Alpha-Beta, not for public repo)
+AI_Content/
+
+# Script kerja AI (internal)
+check_forensic.sh
